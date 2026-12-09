@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Memories — Anı Defterim</title>
+<style>
+:root{--ink:#493d45;--muted:#8c7d84;--pink:#f6dce3;--rose:#d98da3;--cream:#fffaf5;--green:#dfe9df;--line:#f0e5e5}
+*{box-sizing:border-box}body{margin:0;background:#fffaf7;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+header{padding:34px 7vw 24px;text-align:center;background:linear-gradient(135deg,#fff0f2,#fffaf3)}
+.brand{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#a77d8b}
+h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px}
+.subtitle{font-family:Arial,sans-serif;color:var(--muted);font-size:14px}
+main{max-width:1100px;margin:32px auto;padding:0 22px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h2{font-weight:normal;font-size:25px;margin:0}
+button,.file-button{border:0;border-radius:30px;padding:12px 19px;background:var(--rose);color:white;cursor:pointer;font:14px Arial,sans-serif;transition:.2s}
+button:hover,.file-button:hover{transform:translateY(-2px);filter:brightness(.97)}
+.form-wrap{display:none;background:white;border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:28px;box-shadow:0 10px 30px #75505a0c}
+.form-wrap.open{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font:12px Arial,sans-serif;color:var(--muted);margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid #eadfe2;border-radius:12px;padding:12px;background:#fffdfc;color:var(--ink);font:14px Arial,sans-serif;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rose)}textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:15px}.secondary{background:#eee7e7;color:var(--ink)}
+.preview{font:12px Arial,sans-serif;color:var(--muted);margin-top:6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}.toolbar input{max-width:260px}.toolbar select{max-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #f0e7e5;border-radius:8px;padding:12px 12px 17px;box-shadow:0 8px 22px #60414a0d;transform:rotate(var(--tilt));transition:.2s;position:relative}
+.card:hover{transform:rotate(0) translateY(-4px);box-shadow:0 14px 28px #60414a18}
+.photo{height:190px;background:#f7e9e9;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#b18e99;font:13px Arial,sans-serif}
+.photo img{width:100%;height:100%;object-fit:cover}
+.card-date{font:11px Arial,sans-serif;letter-spacing:1px;color:#b07c8c;margin:15px 3px 7px;text-transform:uppercase}
+.card h3{font-weight:normal;font-size:23px;margin:0 3px 8px}
+.note{font:13px/1.55 Arial,sans-serif;color:#75676e;margin:0 3px 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 3px}
+.tag{font:10px Arial,sans-serif;background:#f8e9ed;color:#9b6e7d;padding:5px 9px;border-radius:20px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin:15px 3px 0;padding-top:10px;border-top:1px dashed #eadcde}
+.category{font:11px Arial,sans-serif;color:#9a858d}.delete{background:transparent;color:#b59aa2;padding:4px 8px;font-size:12px}
+.empty{text-align:center;padding:65px 15px;color:var(--muted);grid-column:1/-1}.empty .flower{font-size:38px}.empty p{font:14px Arial,sans-serif}
+footer{text-align:center;padding:35px 15px 45px;color:#b49da4;font:12px Arial,sans-serif}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.topline{align-items:flex-start;flex-direction:column}.toolbar input,.toolbar select{max-width:none;flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">♡ little memories ♡</div>
+  <h1>Anıların burada saklı.</h1>
+  <div class="subtitle">Küçük anlar, kocaman hatıralar. Kendi dijital anı defterin.</div>
+</header>
+<main>
+  <div class="topline">
+    <h2>Benim anı defterim <span id="count" style="font:13px Arial,sans-serif;color:#b08b96"></span></h2>
+    <button id="addBtn">＋ Yeni anı ekle</button>
+  </div>
+
+  <section class="form-wrap" id="formWrap">
+    <h2 style="margin-bottom:18px">Yeni bir anı sakla ✿</h2>
+    <form id="memoryForm">
+      <div class="form-grid">
+        <div><label for="title">Anının başlığı *</label><input id="title" maxlength="70" placeholder="Örn. Sahilde gün batımı" required></div>
+        <div><label for="date">Tarih *</label><input id="date" type="date" required></div>
+        <div><label for="category">Kategori</label><select id="category"><option>Günlük hayat</option><option>Arkadaşlar</option><option>Aile</option><option>Seyahat</option><option>Özel gün</option><option>Diğer</option></select></div>
+        <div><label for="tags">Etiketler</label><input id="tags" placeholder="yaz, deniz, mutluluk (virgülle ayır)"></div>
+        <div class="full"><label for="photo">Fotoğraf</label><input id="photo" type="file" accept="image/*"><div class="preview" id="fileName">İstersen anına bir fotoğraf ekleyebilirsin.</div></div>
+        <div class="full"><label for="note">Bu anıyı anlat</label><textarea id="note" maxlength="500" placeholder="O gün neler olmuştu? Nasıl hissetmiştin?"></textarea></div>
+      </div>
+      <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Vazgeç</button><button type="submit">Anıyı kaydet ♡</button></div>
+    </form>
+  </section>
+
+  <div class="toolbar">
+    <input id="search" placeholder="⌕ Anılarında ara...">
+    <select id="filter"><option value="">Tüm kategoriler</option><option>Günlük hayat</option><option>Arkadaşlar</option><option>Aile</option><option>Seyahat</option><option>Özel gün</option><option>Diğer</option></select>
+    <select id="sort"><option value="new">En yeni önce</option><option value="old">En eski önce</option></select>
+  </div>
+  <section class="grid" id="memories"></section>
+</main>
+<footer>made with love ♡ &nbsp; little memories</footer>
+<script>
+const KEY='little-memories-v1';
+let memories=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+const formWrap=$('formWrap');
+function save(){localStorage.setItem(KEY,JSON.stringify(memories));render()}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addBtn').onclick=()=>{formWrap.classList.add('open');$('date').value=new Date().toISOString().slice(0,10);$('title').focus()};
+$('cancelBtn').onclick=()=>{formWrap.classList.remove('open');$('memoryForm').reset();$('fileName').textContent='İstersen anına bir fotoğraf ekleyebilirsin.'};
+$('photo').onchange=()=>{$('fileName').textContent=$('photo').files[0]?.name||'İstersen anına bir fotoğraf ekleyebilirsin.'};
+$('memoryForm').onsubmit=async e=>{
+ e.preventDefault();
+ const file=$('photo').files[0];
+ let image='';
+ if(file){if(file.size>2*1024*1024){alert('Fotoğraf 2 MB’dan küçük olmalı.');return}
+ image=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+ memories.unshift({id:Date.now().toString(),title:$('title').value.trim(),date:$('date').value,category:$('category').value,tags:$('tags').value.split(',').map(x=>x.trim()).filter(Boolean),note:$('note').value.trim(),image});
+ try{save();$('memoryForm').reset();$('fileName').textContent='İstersen anına bir fotoğraf ekleyebilirsin.';formWrap.classList.remove('open')}
+ catch(err){memories.shift();alert('Tarayıcı hafızası dolmuş olabilir. Daha küçük fotoğraf deneyebilirsin.')}
+};
+function render(){
+ const q=$('search').value.toLocaleLowerCase('tr'),cat=$('filter').value,sort=$('sort').value;
+ let list=memories.filter(m=>(!cat||m.category===cat)&&[m.title,m.note,m.category,...m.tags].join(' ').toLocaleLowerCase('tr').includes(q));
+ list.sort((a,b)=>sort==='new'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
+ $('count').textContent=`· ${memories.length} anı`;
+ $('memories').innerHTML=list.length?list.map((m,i)=>`
+ <article class="card" style="--tilt:${i%3===0?'-1deg':i%3===1?'1deg':'-.3deg'}">
+   <div class="photo">${m.image?`<img src="${m.image}" alt="${escapeHTML(m.title)}">`:'♡ Fotoğrafını buraya ekle'}</div>
+   <div class="card-date">${new Date(m.date+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}</div>
+   <h3>${escapeHTML(m.title)}</h3>
+   ${m.note?`<p class="note">${escapeHTML(m.note)}</p>`:''}
+   <div class="tags">${m.tags.map(t=>`<span class="tag">#${escapeHTML(t)}</span>`).join('')}</div>
+   <div class="card-bottom"><span class="category">${escapeHTML(m.category)}</span><button class="delete" data-delete="${m.id}" title="Anıyı sil">Sil ×</button></div>
+ </article>`).join(''):`<div class="empty"><div class="flower">🌷</div><h2>${memories.length?'Bu aramada anı bulunamadı.':'İlk anını eklemeye ne dersin?'}</h2><p>${memories.length?'Başka bir kelime veya kategori deneyebilirsin.':'Güzel anların burada birikmeye başlasın.'}</p></div>`;
+ document.querySelectorAll('[data-delete]').forEach(btn=>btn.onclick=()=>{if(confirm('Bu anıyı silmek istediğine emin misin?')){memories=memories.filter(m=>m.id!==btn.dataset.delete);save()}});
+}
+['search','filter','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+render();
+</script>
+</body>
+</html>
